@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b57">
+  <title>공동주택 관리규약 검증 도우미</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ELIF SEGOK RIVER PARK · RULE CHECK</p>
+      <h1>공동주택 관리규약<br>검증 도우미</h1>
+      <p>안건을 입력하고 관리규약 PDF에서 관련 조항과 페이지를 찾아보세요.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <h2>1. 관리규약 PDF 등록</h2>
+      <p class="muted">파일은 이 브라우저 안에서 처리됩니다. 서버로 전송하지 않습니다. 페이지 검색을 위해 텍스트가 추출 가능한 PDF가 필요합니다.</p>
+      <label class="upload" for="pdfFile">
+        <span class="upload-icon">＋</span>
+        <strong>관리규약 PDF 선택</strong>
+        <span id="fileName">선택된 파일 없음</span>
+      </label>
+      <input id="pdfFile" type="file" accept="application/pdf">
+      <div id="loadStatus" class="status" aria-live="polite">PDF를 등록하면 검색할 수 있습니다.</div>
+    </section>
+
+    <section class="panel">
+      <h2>2. 검토할 안건 입력</h2>
+      <label for="question">어떤 상황을 검토하고 싶으신가요?</label>
+      <textarea id="question" rows="4" placeholder="예: 동대표에게 직책수당과 회의 참석수당을 지급하려면 사전 의결이나 공지가 필요한가요?"></textarea>
+      <div class="hint">핵심 단어를 포함하면 관련 조항을 더 쉽게 찾을 수 있습니다. 예: 수당, 의결, 회의, 계약, 입찰, 열람</div>
+      <button id="searchBtn" disabled>관리규약에서 관련 조항 찾기</button>
+    </section>
+
+    <section class="panel">
+      <h2>3. 검색 결과</h2>
+      <div id="results" class="results empty">PDF를 등록하고 안건을 입력한 뒤 검색하세요.</div>
+    </section>
+
+    <section class="panel law-panel">
+      <h2>4. 공식 법령 확인</h2>
+      <p class="muted">법령은 사건 발생 당시 시행 중인 조문을 확인해야 합니다. 아래 공식 사이트에서 최신·연혁 법령 원문을 확인하세요.</p>
+      <div class="law-links">
+        <a href="https://www.law.go.kr/법령/공동주택관리법" target="_blank" rel="noopener">공동주택관리법 ↗</a>
+        <a href="https://www.law.go.kr/법령/공동주택관리법시행령" target="_blank" rel="noopener">공동주택관리법 시행령 ↗</a>
+        <a href="https://www.law.go.kr/법령/공동주택관리법시행규칙" target="_blank" rel="noopener">공동주택관리법 시행규칙 ↗</a>
+        <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 ↗</a>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>검증상 유의사항</strong>
+      <p>이 버전은 PDF 내 키워드 검색과 관련 문맥 표시를 제공하는 초기 버전입니다. 검색 결과만으로 적법·위법을 확정하지 않습니다. 법령의 시행일, 관리규약 원문, 회의자료 및 실제 사실관계를 함께 확인해야 합니다. 스캔 이미지형 PDF는 텍스트 검색이 되지 않을 수 있습니다.</p>
+    </section>
+    <footer>무료 초기 버전 · 별도 회원가입 불필요 · PDF는 브라우저 내에서만 처리</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
